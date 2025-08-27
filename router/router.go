@@ -1,6 +1,7 @@
 package router
 
 import (
+	"expanse-tracker/authentication"
 	"expanse-tracker/expense"
 	"expanse-tracker/user"
 
@@ -10,19 +11,24 @@ import (
 func SetupRouter() *gin.Engine {
 	r := gin.Default()
 
+	apiGroup := r.Group("/api")
 	// Route testing
-	r.GET("/ping", func(c *gin.Context) {
+	apiGroup.GET("/ping", func(c *gin.Context) {
 		c.JSON(200, gin.H{"message": "ping"})
 	})
 
 	// Route ke modul user
-	r.GET("/user", user.GetUserHandler)
+	apiGroup.GET("/user", user.GetUserHandler)
 
-	r.GET("/expenses", expense.GetExpensesHandler)
+	apiGroup.GET("/expenses", expense.GetExpensesHandler)
 
-	r.GET("expenses/types", expense.GetExpenseTypesHandler)
+	apiGroup.GET("expenses/types", expense.GetExpenseTypesHandler)
 
-	r.GET("expenses/config", expense.GetExpenseConfigHandler)
+	apiGroup.GET("expenses/config", expense.GetExpenseConfigHandler)
+
+	apiGroup.POST("/login", authentication.LoginHandler)
+
+	apiGroup.POST("/register", authentication.RegisterHandler)
 
 	return r
 }
